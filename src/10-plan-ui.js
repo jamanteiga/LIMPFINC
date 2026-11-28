@@ -50,6 +50,7 @@ function planMenu() {
     <div class="note">${cur.plan.num ? esc(nomPlan({ num: cur.plan.num, nombre: (planesCache.get(cur.planId) || {}).nombre })) : ''}</div>
     <button class="opt" id="pDet">📋 Ver detalle</button>
     <button class="opt" id="pLis">📚 Planes guardados</button>
+    <button class="opt" id="pExp">📤 Exportar plan teórico<small>GPX, KML, DXF, GeoJSON o CSV · ${esc(nomArchivo(cur, 'plan', cur.plan.fecha))}</small></button>
     <button class="opt" id="pPre">💶 Presupuesto</button>
     <button class="opt" id="pRe2">🔄 Recalcular con otra velocidad / parámetros</button>
     <button class="opt" id="pRe">🧭 Cambiar dirección, punto de inicio o final</button>
@@ -58,6 +59,7 @@ function planMenu() {
     <button class="opt" id="pMis">${CFG.noAlc ? '⬜ Ocultar zonas no alcanzadas' : '🟧 Mostrar zonas no alcanzadas'}</button>
     <button class="opt" id="pDel" style="color:var(--err)">🗑 Borrar plan</button>`,
     () => {
+      $('pExp').onclick = () => exportarPlanSheet(null);
       $('pDet').onclick = () => planDetail(cur.plan); $('pLis').onclick = planesSheet; $('pPre').onclick = () => presupuestoSheet(cur);
       $('pRe').onclick = planOptions; $('pRe2').onclick = () => recalcSheet();
       $('pVis').onclick = () => { CFG.plan = !CFG.plan; saveCfg(); closeSheet(); drawFinca(); };

@@ -83,6 +83,7 @@ function trabOpts(t) {
     <button class="opt" id="tEd">✎ Nombre y nota</button>
     <button class="opt" id="tCp">⧉ Copiar</button>
     <button class="opt" id="tPdf">📄 Parte en PDF</button>
+    <button class="opt" id="tExp">📤 Exportar plan de trabajo<small>Recorrido real: GPX, KML, DXF, GeoJSON o CSV</small></button>
     ${t.estado === 'abierto' ? '<button class="opt" id="tCont">▶️ Continuar desde donde quedó</button><button class="opt" id="tCer">✅ Marcar como finalizado</button>' : ''}
     <button class="opt" id="tDel" style="color:var(--err)">🗑 Eliminar</button>`,
     () => {
@@ -90,7 +91,7 @@ function trabOpts(t) {
       $('tRes').onclick = () => resumenSheet(t); $('tVel').onclick = () => verVelocidad(t);
       $('tRoj').onclick = () => verSinLimpiar(t); $('tRep').onclick = () => repasoSheet(t);
       $('tAn').onclick = () => analizarRutas([t]);
-      $('tPdf').onclick = () => pdfDoc(cur, t);
+      $('tPdf').onclick = () => pdfDoc(cur, t); $('tExp').onclick = () => exportarTrabajoSheet(t);
       $('tCp').onclick = () => copiarRuta(t);
       $('tEd').onclick = () => sheet(`<h3>✎ ${esc(nomRuta(t))}</h3><label class="f">Nombre</label><input class="inp" id="teN" value="${esc(nomRuta(t))}"><label class="f">Nota</label><input class="inp" id="teT" value="${esc(t.nota || '')}"><button class="btn" id="teOk" style="margin-top:10px">Guardar</button>`,
         () => { $('teOk').onclick = async () => { t.nombre = $('teN').value.trim() || ('Ruta ' + t.num); t.nota = $('teT').value.trim(); await DB.tPut(t); closeSheet(); rutasSheet(); }; });
@@ -135,7 +136,7 @@ function download(name, text, type) {
   a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-const safeName = s => s.replace(/[^\w\-áéíóúñÁÉÍÓÚÑ]+/g, '_');
+const safeName = s => String(s || 'finca').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '') || 'finca';   // sin tildes: algunos navegadores y AutoCAD fallan con ellas
 async function exportData() {
   const trs = await DB.tByFinca(cur.id), t = trs.find(x => x.id === viewTrab) || trs[0] || null;
   let R = null; if (t) R = rebuildTrab(cur, t);
@@ -148,6 +149,9 @@ async function exportSheet() {
   const t = trs.find(x => x.id === viewTrab) || trs[0];
   sheet(`<h3>Exportar · ${esc(cur.nombre)}</h3>
     <div class="note" style="margin-bottom:8px">Incluye linde, exclusiones, árboles, plan${t ? ' y el trabajo del ' + new Date(t.inicio).toLocaleDateString('es-ES') : ''}.</div>
+    ${cur.plan ? `<button class="opt" id="xPlan">🧭 Plan teórico<small>${esc(nomArchivo(cur, 'plan', cur.plan.fecha))}</small></button>` : ''}
+    ${t ? `<button class="opt" id="xTrab">🛤 Plan de trabajo (recorrido real)<small>${esc(nomArchivo(cur, 'trabajo', t.inicio))}</small></button>` : ''}
+    <div class="sgrp">Finca completa</div>
     <button class="opt" id="xDxf">📐 DXF (AutoCAD)<small>ETRS89 / UTM, capas separadas.</small></button>
     <button class="opt" id="xKml">🌍 KML (QGIS, gvSIG, visores GIS)</button>
     <button class="opt" id="xGpx">🛰 GPX</button>
@@ -162,6 +166,8 @@ async function exportSheet() {
       $('xGpx').onclick = async () => download(safeName(cur.nombre) + '.gpx', buildGPX(await exportData()), 'application/gpx+xml');
       $('xGeo').onclick = exportGeoJSON; $('xPel').onclick = () => exportPelSheet(cur); $('xM3d').onclick = () => mapa3DSheet(cur);
       $('xJson').onclick = () => exportarFincaJSON(cur);
+      if ($('xPlan')) $('xPlan').onclick = () => exportarPlanSheet(null);
+      if ($('xTrab')) $('xTrab').onclick = () => exportarTrabajoSheet(t);
       if ($('xCsv')) $('xCsv').onclick = () => {
         let s = 'sesion;fecha_hora;lat;lon;precision_m;apero\n';
         t.sesiones.forEach((x, i) => x.pts.forEach(p => { s += `${i + 1};${new Date(p[3]).toISOString()};${p[0]};${p[1]};${String(p[2]).replace('.', ',')};${p[4] ? 'trabajo' : 'levantado'}\n`; }));

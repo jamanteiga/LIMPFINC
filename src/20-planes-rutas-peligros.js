@@ -52,12 +52,13 @@ function planOptsSheet(r) {
     ${r.id !== cur.planId ? '<button class="opt" id="poUse">✅ Usar este plan (verlo en el mapa y trabajar con él; la finca pasa a usar su máquina)</button>' : '<div class="card" style="background:#e8f5e9">✅ Es el plan activo de la finca</div>'}
     <button class="opt" id="poDet">📋 Detalle</button>
     <button class="opt" id="poEd">✎ Nombre y nota</button>
+    <button class="opt" id="poExp">📤 Exportar este plan<small>GPX, KML, DXF, GeoJSON o CSV</small></button>
     <button class="opt" id="poCp">⧉ Copiar (nuevo número)</button>
     <button class="opt" id="poRe">🔄 Modificar: recalcular con otros parámetros</button>
     <button class="opt" id="poDel" style="color:var(--err)">🗑 Eliminar</button>`,
     () => {
       if ($('poUse')) $('poUse').onclick = async () => { cur.plan = r.plan; cur.planId = r.id; if (r.cfg && r.cfg.tractorId) { cur.config = { ...r.cfg }; if (r.opt) cur.planOpt = r.opt; applyS(); } await saveCur(); CFG.plan = true; closeSheet(); drawFinca(true); toast(nomPlan(r) + ' activo'); };
-      $('poDet').onclick = () => planDetail(r.plan);
+      $('poDet').onclick = () => planDetail(r.plan); $('poExp').onclick = () => exportarPlanSheet(r);
       $('poEd').onclick = () => sheet(`<h3>✎ ${esc(nomPlan(r))}</h3><label class="f">Nombre</label><input class="inp" id="peN" value="${esc(nomPlan(r))}"><label class="f">Nota</label><input class="inp" id="peT" value="${esc(r.nota || '')}"><button class="btn" id="peOk" style="margin-top:10px">Guardar</button>`,
         () => { $('peOk').onclick = async () => { r.nombre = $('peN').value.trim() || ('Plan ' + r.num); r.nota = $('peT').value.trim(); await DB.pPut(r); closeSheet(); planesSheet(); }; });
       $('poCp').onclick = async () => { const recs = await DB.pByFinca(cur.id), num = recs.reduce((m, x) => Math.max(m, x.num), 0) + 1; const c = { ...JSON.parse(JSON.stringify(r)), id: uid(), num, nombre: 'Plan ' + num + ' (copia de ' + nomPlan(r) + ')', fecha: Date.now(), origen: 'copia' }; delete c._sync; c.plan.id = c.id; c.plan.num = num; await DB.pPut(c); planesCache.set(c.id, c); toast(c.nombre + ' creado'); planesSheet(); };
