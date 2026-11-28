@@ -52,7 +52,9 @@ function exportarPlanSheet(r) {
 }
 // plan de trabajo: la ruta real (con el plan de referencia en DXF, KML y GPX)
 async function exportarTrabajoSheet(t) {
-  const f = cur; if (!t) { const trs = await DB.tByFinca(f.id); t = trs.find(x => x.id === viewTrab) || trs[0]; }
+  const f = cur;
+  if (work && (!t || t.id === work.trab.id)) { await saveWork(); t = work.trab; }   // la ruta en curso: con los puntos de este momento
+  if (!t) { const trs = await DB.tByFinca(f.id); t = trs.find(x => x.id === viewTrab) || trs[0]; }
   if (!t) return toast('Aún no hay trabajos en esta finca');
   await cargarPlanes(f);
   const pr = planDeRuta(t), base = nomArchivo(f, 'trabajo', t.inicio), r = t.resumen;
@@ -67,4 +69,14 @@ async function exportarTrabajoSheet(t) {
         : k === 'geojson' ? geojsonPlan({ f, plan: null, t, real, meta: { nombre: base, finca: f.nombre, ruta: nomRuta(t), inicio: new Date(t.inicio).toISOString(), plan: pr ? pr.nombre : null, horas: r ? +r.horas.toFixed(2) : null, superficie_m2: r ? Math.round(r.limpia) : null, cobertura: r ? +(r.cobertura * 100).toFixed(1) : null, litros: r ? +r.litros.toFixed(1) : null } }) : csvTrabajo(t);
       download(base + '.' + k, txt, mime); toast('📤 ' + base + '.' + k);
     }));
+}
+// durante el trabajo (el menú ⋯ está bloqueado): exportar la ruta en curso o el plan teórico
+function exportarEnTrabajo() {
+  if (!work) return exportSheet();
+  const t = work.trab, n = t.sesiones.reduce((s, x) => s + x.pts.length, 0);
+  sheet(`<h3>📤 Exportar</h3>
+    <div class="note">El trabajo sigue registrándose mientras exportas.</div>
+    <button class="opt" id="ewTrab">🛤 Plan de trabajo en curso · ${esc(nomRuta(t))}<small>${n} puntos GPS hasta ahora · ${esc(nomArchivo(cur, 'trabajo', t.inicio))}</small></button>
+    ${cur.plan ? `<button class="opt" id="ewPlan">🧭 Plan teórico<small>${esc(nomArchivo(cur, 'plan', cur.plan.fecha))}</small></button>` : ''}`,
+    () => { $('ewTrab').onclick = () => exportarTrabajoSheet(t); if ($('ewPlan')) $('ewPlan').onclick = () => exportarPlanSheet(null); });
 }

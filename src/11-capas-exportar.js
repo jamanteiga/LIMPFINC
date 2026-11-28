@@ -233,6 +233,7 @@ function buildGPX({ f, t }) {
 
 /* Menú de la finca (⋯) */
 function fincaMenu() {
+  if (work && !(rec || draw || edit || review || planRev || mallaW)) return exportarEnTrabajo();
   if (busy()) return toast('Termina o cancela la operación en curso');
   sheet(`<h3>${esc(cur.nombre)}</h3>
     <button class="opt" id="fmCap">🗂 Capas y filtros</button>

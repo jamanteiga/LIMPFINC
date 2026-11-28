@@ -303,7 +303,7 @@ function paintTools() {
   document.body.classList.toggle('hc', !!S.altoContraste);
 }
 $('wVoz').onclick = async () => { S.voz = !S.voz; paintTools(); if (S.voz) speak('Voz activada', true); else try { speechSynthesis.cancel(); } catch { } try { await saveSB(); } catch { } };
-$('wInc').onclick = () => incidenciaSheet(); $('wPel').onclick = () => peligroSheet();
+$('wInc').onclick = () => incidenciaSheet(); $('wExp').onclick = () => exportarEnTrabajo(); $('wPel').onclick = () => peligroSheet();
 $('wHC').onclick = async () => { S.altoContraste = !S.altoContraste; paintTools(); try { await saveSB(); } catch { } };
 let gpsWasOk = null;
 setInterval(() => {

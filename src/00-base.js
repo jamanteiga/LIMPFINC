@@ -2,7 +2,7 @@
 /* =========================================================
    LIMPFINC · F1 — Fincas, linde, exclusiones, área
    ========================================================= */
-const VERSION = '2.9.3';
+const VERSION = '2.9.4';
 
 /* ---------- Ajustes por defecto ---------- */
 const DEF = {

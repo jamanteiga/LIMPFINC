@@ -1,4 +1,4 @@
-# LIMPFINC 2.9.3
+# LIMPFINC 2.9.4
 
 PWA para iPhone que planifica y registra la limpieza de fincas rústicas y arboladas con tractor (New Holland TN95F + desbrozadora de cadenas de 1,7 m), para gastar el menor tiempo y gasóleo posible. Solo software y datos libres (OpenStreetMap, OSRM, Nominatim, SIGPAC, Open-Meteo, Supabase).
 

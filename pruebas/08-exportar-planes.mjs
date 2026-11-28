@@ -47,7 +47,21 @@ await pg.evaluate(() => exportSheet()); await pg.waitForTimeout(500);
 out.push('exportar: ' + await pg.evaluate(() => !!document.getElementById('xPlan') && !!document.getElementById('xTrab')));
 await pg.evaluate(() => document.getElementById('xTrab').click()); await pg.waitForTimeout(500);
 for (const k of ['gpx', 'kml', 'dxf', 'geojson', 'csv']) { const r = await dl(() => pg.click(`[data-x="${k}"]`)); out.push(`trabajo ${k}: ${r.n} ${r.s.length > 200}`); if (k === 'geojson') { const j = JSON.parse(r.s); out.push('geojson trabajo: ' + j.features.some(x => x.properties.capa === 'trabajo')); } if (k === 'csv') out.push('csv trabajo filas: ' + (r.s.trim().split('\n').length - 1)); }
-out.push("nombres: " + JSON.stringify(await pg.evaluate(() => [...document.querySelectorAll(".toast,#toast")].map(e => e.textContent)))); console.log(out.join('\n'));
+out.push("nombres: " + JSON.stringify(await pg.evaluate(() => [...document.querySelectorAll(".toast,#toast")].map(e => e.textContent)))); // durante el trabajo: botón 📤 del panel y ⋯ de la cabecera
+await pg.evaluate(() => closeSheet());
+await pg.evaluate(() => { const c = cur.linde.coords[0]; __f(c[0] + 0.00005, c[1] + 0.00005); });
+await pg.evaluate(() => startWork(null)); await pg.waitForTimeout(800); await pg.evaluate(() => closeSheet());
+await pg.click('#wPause'); await pg.waitForTimeout(300);
+await pg.evaluate(async () => { const c = cur.linde.coords[0]; for (let i = 0; i < 30; i++) { __f(c[0] + 0.00003, c[1] + 0.00003 + i * 0.000005, Date.now()); await new Promise(r => setTimeout(r, 250)); } });
+await pg.screenshot({ path: 'z08_panel.png' });
+await pg.click('#hRight'); await pg.waitForTimeout(300);
+out.push('⋯ en trabajo: ' + await pg.evaluate(() => !!document.getElementById('ewTrab')));
+await pg.evaluate(() => closeSheet()); await pg.click('#wExp'); await pg.waitForTimeout(300);
+await pg.click('#ewTrab'); await pg.waitForTimeout(500);
+{ const r = await dl(() => pg.click('[data-x="csv"]')); const nTr = r.s.trim().split('\n').length - 1; out.push('en curso csv: ' + /^A_Gandara_plan_\d{4}-\d\d-\d\d_\d\d-\d\d_trabajo\.csv$/.test(r.n) + ' puntos = en curso ' + (nTr > 3 && nTr === await pg.evaluate(() => work.trab.sesiones.reduce((a, x) => a + x.pts.length, 0)))); }
+{ const r = await dl(() => pg.click('[data-x="gpx"]')); out.push('en curso gpx: ' + r.s.includes('<trkpt')); }
+out.push('sigue trabajando: ' + await pg.evaluate(() => !!work));
+console.log(out.join('\n'));
 const malos = out.filter(l => /false|undefined|NaN|: download /.test(l) || (/^(plan|trabajo) \w+:/.test(l) && !/A_Gandara_plan_(2026-11-27_08-05|2026-11-27_09-05_trabajo)\./.test(l)));
 console.log('errores:', JSON.stringify(errs.concat(malos)));
 await br.close();

@@ -961,3 +961,12 @@ Al tocarlo se abre «Cuenta y sincronización».
   - ⋯ › 🛤 Rutas de trabajo › Ruta N › 📤 Exportar plan de trabajo.
   - ⋯ › Exportar › 🧭 Plan teórico / 🛤 Plan de trabajo (la ruta seleccionada o la última).
 - Prueba nueva `pruebas/08-exportar-planes.mjs`, que revisa los 10 ficheros y sus nombres. En las pruebas 05 y 07 se simula el permiso del sensor de movimiento, que el Chromium reciente pide igual que el iPhone.
+
+## 43. v2.9.4 — Exportar durante el trabajo
+
+- Durante el trabajo el menú ⋯ estaba bloqueado y no se podía exportar la ruta en curso. Ahora hay un botón **📤 Exportar** en el panel de trabajo (junto a Peligro e Incidencia), y ⋯ de la cabecera abre lo mismo mientras se trabaja.
+  - 🛤 **Plan de trabajo en curso**: se guarda antes y se exporta con todos los puntos registrados hasta ese momento (GPX, KML, DXF, GeoJSON, CSV), con el nombre `NombreFinca_plan_AAAA-MM-DD_HH-MM_trabajo`.
+  - 🧭 **Plan teórico**: el plan activo.
+  - El registro no se detiene mientras se exporta.
+- Del repositorio se han quitado los ficheros de otra app (Test Celador SERGAS): `preguntas-*.js`, `app.js`, `LEEME.txt`, `js/` y `Fincas/`.
+

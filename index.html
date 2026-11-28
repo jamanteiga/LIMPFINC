@@ -16,7 +16,7 @@
 <script src="lib/leaflet/leaflet.js"></script>
 <script src="lib/clipper.js"></script>
 <script src="lib/supabase.js"></script>
-<link rel="stylesheet" href="css/limpfinc.css?v=2.9.3">
+<link rel="stylesheet" href="css/limpfinc.css?v=2.9.4">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
     </div>
     <button class="btn big" id="wApero" style="margin-bottom:8px">🟢 APERO EN TRABAJO</button>
     <div class="row"><button class="btn big" id="wPause">▶ Iniciar</button><button class="btn big err" id="wEnd">■ Parar</button></div>
-    <div class="wtools"><button id="wPel" style="background:#c62828;color:#fff;font-weight:700">⚠️ Peligro</button><button id="wInc" style="background:#fff3e0;font-weight:600">📍 Incidencia</button><button id="wVoz">🔊 Voz</button><button id="wHC">☀️ Contraste</button><span>GPS <b id="wAcc">–</b></span></div>
+    <div class="wtools"><button id="wPel" style="background:#c62828;color:#fff;font-weight:700">⚠️ Peligro</button><button id="wInc" style="background:#fff3e0;font-weight:600">📍 Incidencia</button><button id="wExp">📤 Exportar</button><button id="wVoz">🔊 Voz</button><button id="wHC">☀️ Contraste</button><span>GPS <b id="wAcc">–</b></span></div>
   </div>
   <div class="tb" id="tbMain">
     <button id="tLinde"><b>⬠</b>Linde</button>
@@ -106,34 +106,34 @@
 
 <div id="sheetHost"></div>
 
-<script src="src/00-base.js?v=2.9.3"></script>
-<script src="src/00b-registro.js?v=2.9.3"></script>
-<script src="src/01-geo.js?v=2.9.3"></script>
-<script src="src/02-nucleo.js?v=2.9.3"></script>
-<script src="src/03-lista.js?v=2.9.3"></script>
-<script src="src/04-ajustes.js?v=2.9.3"></script>
-<script src="src/05-mapa.js?v=2.9.3"></script>
-<script src="src/06-medicion.js?v=2.9.3"></script>
-<script src="src/07-dibujo-edicion.js?v=2.9.3"></script>
-<script src="src/08-exclusiones-datos.js?v=2.9.3"></script>
-<script src="src/09-planificador.js?v=2.9.3"></script>
-<script src="src/10-plan-ui.js?v=2.9.3"></script>
-<script src="src/11-capas-exportar.js?v=2.9.3"></script>
-<script src="src/12-trabajo.js?v=2.9.3"></script>
-<script src="src/13-monte.js?v=2.9.3"></script>
-<script src="src/14-catalogo.js?v=2.9.3"></script>
-<script src="src/15-sincronizacion.js?v=2.9.3"></script>
-<script src="src/16-comodidad.js?v=2.9.3"></script>
-<script src="src/17-importar-sigpac.js?v=2.9.3"></script>
-<script src="src/18-mapa3d.js?v=2.9.3"></script>
-<script src="src/19-presupuesto-jornada.js?v=2.9.3"></script>
-<script src="src/20-planes-rutas-peligros.js?v=2.9.3"></script>
-<script src="src/21-repaso-informe.js?v=2.9.3"></script>
-<script src="src/22-aprendizaje.js?v=2.9.3"></script>
-<script src="src/23-velocidad-hoja.js?v=2.9.3"></script>
-<script src="src/24-seguridad.js?v=2.9.3"></script>
-<script src="src/24m-mantenimiento.js?v=2.9.3"></script>
-<script src="src/24p-exportar-planes.js?v=2.9.3"></script>
-<script src="src/25-arranque.js?v=2.9.3"></script>
+<script src="src/00-base.js?v=2.9.4"></script>
+<script src="src/00b-registro.js?v=2.9.4"></script>
+<script src="src/01-geo.js?v=2.9.4"></script>
+<script src="src/02-nucleo.js?v=2.9.4"></script>
+<script src="src/03-lista.js?v=2.9.4"></script>
+<script src="src/04-ajustes.js?v=2.9.4"></script>
+<script src="src/05-mapa.js?v=2.9.4"></script>
+<script src="src/06-medicion.js?v=2.9.4"></script>
+<script src="src/07-dibujo-edicion.js?v=2.9.4"></script>
+<script src="src/08-exclusiones-datos.js?v=2.9.4"></script>
+<script src="src/09-planificador.js?v=2.9.4"></script>
+<script src="src/10-plan-ui.js?v=2.9.4"></script>
+<script src="src/11-capas-exportar.js?v=2.9.4"></script>
+<script src="src/12-trabajo.js?v=2.9.4"></script>
+<script src="src/13-monte.js?v=2.9.4"></script>
+<script src="src/14-catalogo.js?v=2.9.4"></script>
+<script src="src/15-sincronizacion.js?v=2.9.4"></script>
+<script src="src/16-comodidad.js?v=2.9.4"></script>
+<script src="src/17-importar-sigpac.js?v=2.9.4"></script>
+<script src="src/18-mapa3d.js?v=2.9.4"></script>
+<script src="src/19-presupuesto-jornada.js?v=2.9.4"></script>
+<script src="src/20-planes-rutas-peligros.js?v=2.9.4"></script>
+<script src="src/21-repaso-informe.js?v=2.9.4"></script>
+<script src="src/22-aprendizaje.js?v=2.9.4"></script>
+<script src="src/23-velocidad-hoja.js?v=2.9.4"></script>
+<script src="src/24-seguridad.js?v=2.9.4"></script>
+<script src="src/24m-mantenimiento.js?v=2.9.4"></script>
+<script src="src/24p-exportar-planes.js?v=2.9.4"></script>
+<script src="src/25-arranque.js?v=2.9.4"></script>
 </body>
 </html>
