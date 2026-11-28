@@ -50,6 +50,7 @@ for (const k of ['gpx', 'kml', 'dxf', 'geojson', 'csv']) { const r = await dl(()
 out.push("nombres: " + JSON.stringify(await pg.evaluate(() => [...document.querySelectorAll(".toast,#toast")].map(e => e.textContent)))); // durante el trabajo: botón 📤 del panel y ⋯ de la cabecera
 await pg.evaluate(() => closeSheet());
 await pg.evaluate(() => { const c = cur.linde.coords[0]; __f(c[0] + 0.00005, c[1] + 0.00005); });
+await pg.evaluate(() => { const c = incCfg(); c.g0 = [0, -9.81, 0]; c.g0Fecha = Date.now(); });   // 0° ya fijado hoy
 await pg.evaluate(() => startWork(null)); await pg.waitForTimeout(800); await pg.evaluate(() => closeSheet());
 await pg.click('#wPause'); await pg.waitForTimeout(300);
 await pg.evaluate(async () => { const c = cur.linde.coords[0]; for (let i = 0; i < 30; i++) { __f(c[0] + 0.00003, c[1] + 0.00003 + i * 0.000005, Date.now()); await new Promise(r => setTimeout(r, 250)); } });
